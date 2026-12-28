@@ -1,1 +1,27 @@
-{"grid": [[], [], [], [], [], [], []], "over": false, "result": null, "move": 0, "last": [], "player": null, "wins": {"visitors": 0, "neeraj": 0}, "winners": []}
+{
+ "grid": [
+  [],
+  [],
+  [],
+  [
+   "red",
+   "yellow"
+  ],
+  [],
+  [],
+  []
+ ],
+ "over": false,
+ "result": null,
+ "move": 1,
+ "last": [
+  3,
+  3
+ ],
+ "player": "Neeraj-SD",
+ "wins": {
+  "visitors": 0,
+  "neeraj": 0
+ },
+ "winners": []
+}
