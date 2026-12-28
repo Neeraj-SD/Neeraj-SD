@@ -1,0 +1,37 @@
+name: Play a move
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+# One run at a time. Each run plays every waiting move, so none are lost.
+concurrency:
+  group: board
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'four:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPLIES: /tmp/replies.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - run: python3 scripts/board.py
+      - name: Save the board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md board
+          git diff --cached --quiet && exit 0
+          git commit -m "Play a move"
+          git pull --rebase
+          git push
+      - run: python3 scripts/board.py --answer
