@@ -3,22 +3,16 @@
   [],
   [],
   [],
-  [
-   "red",
-   "yellow"
-  ],
+  [],
   [],
   [],
   []
  ],
  "over": false,
  "result": null,
- "move": 1,
- "last": [
-  3,
-  3
- ],
- "player": "Neeraj-SD",
+ "move": 2,
+ "last": [],
+ "player": null,
  "wins": {
   "visitors": 0,
   "neeraj": 0
